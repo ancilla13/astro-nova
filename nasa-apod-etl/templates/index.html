@@ -1,0 +1,267 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA APOD Explorer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>NASA Astronomy Picture of the Day!</h1>
+    <p class="subtitle">Explore the universe, one day at a time</p>
+  </header>
+
+  <main>
+    
+    <div class="controls">
+      <input type="date" id="dateInput" />
+      <button onclick="getAPOD()">View Image</button>
+      <button onclick="randomAPOD()">🎲 Random</button>
+    </div>
+
+    
+    <p id="errorMsg" style="display:none; color:red;"></p>
+
+    
+    <div class="apod-info">
+      <h2 id="title"></h2>
+      <p id="date" class="apod-date"></p>
+    </div>
+
+    
+    <div class="media-container">
+      <img
+        id="apodImage"
+        style="display:none;"
+        alt="NASA Astronomy Picture of the Day"
+      />
+      <iframe
+        id="videoFrame"
+        style="display:none;"
+        allowfullscreen
+        frameborder="0"
+        title="NASA APOD Video"
+      ></iframe>
+    </div>
+
+    <p id="desc" class="description"></p>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html> -->
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA APOD Explorer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <canvas id="stars"></canvas>
+
+  <header>
+    <div class="header-badge">ETL PIPELINE</div>
+    <h1>🌌 NASA APOD Explorer</h1>
+    <p class="subtitle">Astronomy Picture of the Day</p>
+  </header>
+
+  
+  <main>
+    <div class="controls">
+      <input type="date" id="dateInput" />
+      <button id="btnView" onclick="getAPOD()">View Image</button>
+      <button id="btnRandom" onclick="loadGallery()">🎲 Random Gallery</button>
+    </div>
+
+    <p id="errorMsg" style="display:none;"></p>
+
+
+    <div id="singleView">
+      <div class="apod-info">
+        <h2 id="title"></h2>
+        <p id="date" class="apod-date"></p>
+      </div>
+      <div class="media-container">
+        <img id="apodImage" style="display:none;" alt="NASA APOD" />
+        <iframe id="videoFrame" style="display:none;" allowfullscreen frameborder="0"></iframe>
+      </div>
+      <p id="desc" class="description"></p>
+    </div>
+
+  
+    <div id="galleryView" style="display:none;">
+      <div class="gallery-header">
+        <h3 class="gallery-title">✦ Random Space Gallery</h3>
+        <button class="btn-more" onclick="loadMoreGallery()">Load More ↓</button>
+      </div>
+      <div id="gallery" class="gallery-grid"></div>
+      <div id="galleryLoader" class="gallery-loader" style="display:none;">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </main>
+
+ 
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-media">
+        <img id="modalImg" style="display:none;" alt="" />
+        <iframe id="modalVideo" style="display:none;" allowfullscreen frameborder="0"></iframe>
+      </div>
+      <div class="modal-info">
+        <p class="modal-date" id="modalDate"></p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA APOD Explorer</title>
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- ── STARFIELD CANVAS ── -->
+  <canvas id="stars"></canvas>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <!-- <div class="header-badge">ETL PIPELINE</div> -->
+    <h1> NASA APOD Explorer</h1>
+    <p class="subtitle">Astronomy Picture of the Day</p>
+  </header>
+
+  <!-- ── MAIN SINGLE VIEW ── -->
+  <main>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input type="date" id="dateInput" />
+
+      <button id="btnView" onclick="getAPOD()">
+        View Image
+      </button>
+
+      <button id="btnRandom" onclick="loadGallery()">
+        🎲 Random Gallery
+      </button>
+    </div>
+
+    <!-- Error message -->
+    <p id="errorMsg" style="display:none;"></p>
+
+    <!-- ── SINGLE APOD VIEW ── -->
+    <div id="singleView">
+
+      <div class="apod-info">
+        <h2 id="title"></h2>
+        <p id="date" class="apod-date"></p>
+      </div>
+
+      <!-- Media container -->
+      <div class="media-container">
+
+        <!-- Image -->
+        <img 
+          id="apodImage"
+          alt="NASA Astronomy Picture"
+          style="display:none;"
+        />
+
+        <!-- Video -->
+        <iframe
+          id="videoFrame"
+          style="display:none;"
+          frameborder="0"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+
+      </div>
+
+      <p id="desc" class="description"></p>
+
+    </div>
+
+
+    <!-- ── RANDOM GALLERY VIEW ── -->
+    <div id="galleryView" style="display:none;">
+
+      <div class="gallery-header">
+        <h3 class="gallery-title">✦ Random Space Gallery</h3>
+
+        <button class="btn-more" onclick="loadMoreGallery()">
+          Load More ↓
+        </button>
+      </div>
+
+      <div id="gallery" class="gallery-grid"></div>
+
+      <div id="galleryLoader" class="gallery-loader" style="display:none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ── MODAL POPUP ── -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+
+    <div class="modal-content">
+
+      <button class="modal-close" onclick="closeModal()">
+        ✕
+      </button>
+
+      <div class="modal-media">
+
+        <img id="modalImg" style="display:none;" alt="Space Image"/>
+
+        <iframe
+          id="modalVideo"
+          style="display:none;"
+          frameborder="0"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+
+      </div>
+
+      <div class="modal-info">
+        <p class="modal-date" id="modalDate"></p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+
+</body>
+</html>
